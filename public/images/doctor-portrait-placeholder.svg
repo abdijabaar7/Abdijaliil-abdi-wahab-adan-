@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A8281"/>
+      <stop offset="100%" stop-color="#061A1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="260" r="105" fill="#0B292A" stroke="#9CD8D9" stroke-width="3"/>
+  <path d="M135 660C135 530 205 450 300 450C395 450 465 530 465 660" fill="#0B292A" stroke="#9CD8D9" stroke-width="3"/>
+  <path d="M235 460L300 545L365 460" stroke="#1EA1A0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="300" cy="245" r="42" fill="#1EA1A0" opacity="0.28"/>
+  <text x="300" y="720" text-anchor="middle" fill="#9CD8D9" font-family="sans-serif" font-size="22" font-weight="600">Dr. Abdijalil Abdiwahab Adan</text>
+  <text x="300" y="752" text-anchor="middle" fill="#C2EAED" font-family="sans-serif" font-size="16">[Editable Portrait Placeholder]</text>
+</svg>

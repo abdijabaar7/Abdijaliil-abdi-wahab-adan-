@@ -1,0 +1,33 @@
+export const DESIGN_TOKENS = {
+  brand: {
+    primaryTeal: "#0A8281",
+    secondaryTeal: "#1EA1A0",
+    softMint: "#EAF7F7",
+    lightAqua: "#C2EAED",
+    aquaTeal: "#9CD8D9",
+    mutedTeal: "#6BADB2",
+    deepTeal: "#061A1B",
+    success: "#0F766E",
+    warning: "#B45309",
+  },
+  light: {
+    surface: "#F4FAFA",
+    onSurface: "#0E2425",
+    surfaceContainer: "#FFFFFF",
+    surfaceContainerLow: "#EAF7F7",
+    onSurfaceVariant: "#3D5A5C",
+    outline: "#6BADB2",
+    outlineVariant: "#C2EAED",
+    error: "#BA1A1A",
+  },
+  dark: {
+    surface: "#061A1B",
+    onSurface: "#EAF7F7",
+    surfaceContainer: "#0B292A",
+    surfaceContainerLow: "#082021",
+    onSurfaceVariant: "#9CD8D9",
+    outline: "#3B6E72",
+    outlineVariant: "#144244",
+    error: "#FCA5A5",
+  },
+} as const;

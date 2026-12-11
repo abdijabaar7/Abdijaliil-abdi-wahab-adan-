@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#EAF7F7"/>
+  <rect x="48" y="48" width="864" height="504" rx="20" fill="#FFFFFF" stroke="#C2EAED" stroke-width="2"/>
+  <rect x="96" y="110" width="340" height="380" rx="14" fill="#061A1B"/>
+  <circle cx="266" cy="255" r="76" stroke="#9CD8D9" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M266 195V315M206 255H326" stroke="#1EA1A0" stroke-width="6" stroke-linecap="round"/>
+  <rect x="480" y="140" width="340" height="28" rx="6" fill="#0A8281"/>
+  <rect x="480" y="196" width="280" height="18" rx="4" fill="#C2EAED"/>
+  <rect x="480" y="232" width="320" height="18" rx="4" fill="#C2EAED"/>
+  <rect x="480" y="296" width="340" height="140" rx="12" fill="#EAF7F7" stroke="#6BADB2" stroke-width="1.5"/>
+  <text x="650" y="372" text-anchor="middle" fill="#0E2425" font-family="sans-serif" font-size="20" font-weight="600">Mogadishu Clinic Environment</text>
+  <text x="650" y="402" text-anchor="middle" fill="#3D5A5C" font-family="sans-serif" font-size="15">[Editable Placeholder]</text>
+</svg>

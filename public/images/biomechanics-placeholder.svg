@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#061A1B"/>
+  <rect x="36" y="36" width="888" height="468" rx="18" fill="#0B292A" stroke="#3B6E72" stroke-width="2"/>
+  <circle cx="300" cy="270" r="145" stroke="#1EA1A0" stroke-width="2" opacity="0.5"/>
+  <circle cx="300" cy="270" r="95" stroke="#9CD8D9" stroke-width="3"/>
+  <path d="M300 130V410M240 210L300 270L360 210M240 330L300 270L360 330" stroke="#9CD8D9" stroke-width="3" stroke-linecap="round"/>
+  <text x="650" y="245" text-anchor="middle" fill="#EAF7F7" font-family="sans-serif" font-size="26" font-weight="700">Orthopaedic Biomechanics</text>
+  <text x="650" y="285" text-anchor="middle" fill="#9CD8D9" font-family="sans-serif" font-size="18">Joint Alignment &amp; Trauma Care</text>
+  <text x="650" y="325" text-anchor="middle" fill="#6BADB2" font-family="sans-serif" font-size="15">[Editable Visual Placeholder]</text>
+</svg>
