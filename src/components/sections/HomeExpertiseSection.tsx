@@ -83,7 +83,7 @@ export function HomeExpertiseSection({
           <div className="lg:col-span-7 rounded-xl overflow-hidden bg-deep-teal text-soft-mint border border-dark-outline flex flex-col justify-between">
             <div className="relative w-full aspect-video">
               <Image
-                src="/images/biomechanics-placeholder.svg"
+                src="/images/training-hip-knee-3.jpg"
                 alt={dict.expertisePage.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 680px"

@@ -69,7 +69,7 @@ export default async function ExpertisePage({
           </div>
           <div className="lg:col-span-6 relative aspect-video overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant">
             <Image
-              src="/images/biomechanics-placeholder.svg"
+              src="/images/training-hip-knee-1.jpg"
               alt={dict.expertisePage.imageAlt}
               fill
               priority
