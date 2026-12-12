@@ -606,10 +606,9 @@ export function AdminWorkspace({
                 </p>
               </div>
               <ul className="flex flex-col gap-2 text-body-sm">
-                <li>• Doctor Portrait: /images/doctor-portrait-placeholder.svg (Placeholder — Owner Portrait Pending)</li>
-                <li>• Clinic Environment: /images/clinic-environment-placeholder.svg (Placeholder)</li>
-                <li>• Consultation Room: /images/consultation-room-placeholder.svg (Placeholder)</li>
-                <li>• 3D Skeleton GLB Model: /models/human-skeleton-v1.glb (Pending Owner-Approved Licensed Asset)</li>
+                <li>• Doctor Portrait: /images/dr-abdijalil-portrait.png (Official Portrait Loaded)</li>
+                <li>• Surgical Training Gallery: /images/training-hip-knee-1.jpg..3.jpg (3 Workshop Photos Loaded)</li>
+                <li>• 3D Skeleton GLB Model: /models/human-skeleton-v1.glb (Active GLB Model Loaded · 2.71 MB)</li>
               </ul>
             </section>
           )}

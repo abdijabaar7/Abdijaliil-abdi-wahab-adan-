@@ -20,12 +20,12 @@ VALUES (
   'Orthopaedics & Trauma Care',
   'Lafaha & Dhaawacyada',
   'Mogadishu, Somalia',
-  'Committed to evidence-based orthopaedic and trauma care in Mogadishu. [Editable Placeholder for full biography]',
-  'Wuxuu u heellan yahay daryeelka lafaha iyo dhaawacyada ee Muqdisho. [Meel la beddeli karo oo taariikhda buuxda ah]',
+  'Committed to restoring mobility, improving physical function, and helping patients achieve better health outcomes at Mogadishu Specialist Hospital.',
+  'Wuxuu u heellan yahay soo celinta dhaqdhaqaaqa iyo daryeelka lafaha ee Hospitalka Takhasusiga ee Muqdisho.',
   1000,
   2.0,
   4.5,
-  false
+  true
 )
 ON CONFLICT (id) DO NOTHING;
 
@@ -42,10 +42,10 @@ INSERT INTO public.site_settings (
 )
 VALUES (
   1,
-  '+252 [Phone Placeholder]',
-  '+252 [WhatsApp Placeholder]',
-  '[Editable Placeholder — Mogadishu Clinic Location]',
-  '[Editable Placeholder — Pending Owner Confirmation]',
+  '+252 61 9515497',
+  '+252 61 9515497',
+  'Yaqshid / Towfiiq, Mogadishu, Somalia',
+  'Saturday – Thursday, 8:00 AM – 4:30 PM',
   'Africa/Mogadishu',
   '1,000+',
   '2+',

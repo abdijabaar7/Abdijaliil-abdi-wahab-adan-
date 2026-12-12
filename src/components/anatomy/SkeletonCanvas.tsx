@@ -8,7 +8,9 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { AnatomyRegionKey } from "@/messages";
 import {
   ANATOMY_CAMERA_PRESETS,
+  ANATOMY_REGIONS_ORDER,
   ANATOMY_REGION_CONFIG,
+  findNearestRegionForPoint,
   matchMeshNameToRegion,
 } from "./anatomy-data";
 
@@ -59,10 +61,40 @@ function SkeletonModel({
     const matched = matchMeshNameToRegion(event.object.name || "");
     if (matched) {
       onSelectRegion(matched);
+      return;
     }
+    const nearest = findNearestRegionForPoint(event.point);
+    onSelectRegion(nearest);
   }
 
-  return <primitive object={clonedScene} onPointerDown={handlePointerDown} />;
+  return (
+    <group>
+      <primitive object={clonedScene} onPointerDown={handlePointerDown} />
+      {ANATOMY_REGIONS_ORDER.map((regionKey) => {
+        const cfg = ANATOMY_REGION_CONFIG[regionKey];
+        const isSelected = regionKey === selectedRegion;
+        return (
+          <mesh
+            key={regionKey}
+            position={cfg.target3D}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              onSelectRegion(regionKey);
+            }}
+          >
+            <sphereGeometry args={[isSelected ? 0.032 : 0.02, 16, 16]} />
+            <meshStandardMaterial
+              color={isSelected ? "#9CD8D9" : "#1EA1A0"}
+              emissive="#1EA1A0"
+              emissiveIntensity={isSelected ? 1.1 : 0.45}
+              transparent
+              opacity={isSelected ? 0.95 : 0.72}
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
 }
 
 function CameraRig({
@@ -85,7 +117,7 @@ function CameraRig({
     const region = ANATOMY_REGION_CONFIG[selectedRegion];
     const basePreset = ANATOMY_CAMERA_PRESETS[viewPreset];
     const rad = (orbitAngleDeg * Math.PI) / 180;
-    const baseDist = Math.max(0.9, 2.4 / Math.max(0.8, zoomFactor));
+    const baseDist = Math.max(0.85, 2.35 / Math.max(0.8, zoomFactor));
 
     const targetY = region ? region.target3D[1] : basePreset.target[1];
     const targetX = region ? region.target3D[0] : basePreset.target[0];
@@ -113,8 +145,8 @@ function CameraRig({
       ref={controlsRef}
       enableDamping
       dampingFactor={0.06}
-      minDistance={0.8}
-      maxDistance={3.2}
+      minDistance={0.75}
+      maxDistance={3.4}
       enablePan={false}
     />
   );
@@ -123,7 +155,7 @@ function CameraRig({
 export default function SkeletonCanvas(props: SkeletonCanvasProps) {
   return (
     <Canvas
-      camera={{ position: ANATOMY_CAMERA_PRESETS.anterior.position, fov: 42 }}
+      camera={{ position: ANATOMY_CAMERA_PRESETS.anterior.position, fov: 45 }}
       dpr={[1, 2]}
       className="w-full h-full"
       onCreated={({ gl }) => {
@@ -131,9 +163,9 @@ export default function SkeletonCanvas(props: SkeletonCanvasProps) {
       }}
     >
       <color attach="background" args={["#061A1B"]} />
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[3, 4, 4]} intensity={1.3} color="#EAF7F7" />
-      <directionalLight position={[-3, 2, -4]} intensity={0.7} color="#9CD8D9" />
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[3, 4, 4]} intensity={1.4} color="#EAF7F7" />
+      <directionalLight position={[-3, 2, -4]} intensity={0.8} color="#9CD8D9" />
       <Suspense fallback={null}>
         <SkeletonModel
           modelUrl={props.modelUrl}

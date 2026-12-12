@@ -36,9 +36,9 @@ export default async function AboutPage({
         <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="rounded-xl overflow-hidden border-2 border-primary-teal bg-deep-teal">
-              <div className="relative w-full aspect-[3/4]">
+              <div className="relative w-full aspect-[3/4] bg-gradient-to-b from-soft-mint/95 via-light-aqua/80 to-primary-teal/35">
                 <Image
-                  src="/images/doctor-portrait-placeholder.svg"
+                  src="/images/dr-abdijalil-portrait.png"
                   alt={`${dict.aboutPage.title} — ${dict.aboutPage.portraitCaption}`}
                   fill
                   priority
@@ -149,7 +149,7 @@ export default async function AboutPage({
               className="relative w-full aspect-video rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant"
             >
               <Image
-                src="/images/consultation-room-placeholder.svg"
+                src="/images/training-hip-knee-1.jpg"
                 alt={dict.aboutPage.clinicImageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -158,6 +158,39 @@ export default async function AboutPage({
             </div>
           </div>
         </ScrollRevealGroup>
+      </section>
+
+      <section className="py-12 lg:py-16 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-6">
+          <div className="max-w-3xl flex flex-col gap-2">
+            <h2 className="font-headline text-headline-md lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              {dict.aboutPage.workshopTitle}
+            </h2>
+            <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              {dict.aboutPage.workshopDescription}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              "/images/training-hip-knee-1.jpg",
+              "/images/training-hip-knee-2.jpg",
+              "/images/training-hip-knee-3.jpg",
+            ].map((src, idx) => (
+              <div
+                key={src}
+                className="relative aspect-[4/3] rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-deep-teal"
+              >
+                <Image
+                  src={src}
+                  alt={`${dict.aboutPage.workshopAltPrefix} (${idx + 1})`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );

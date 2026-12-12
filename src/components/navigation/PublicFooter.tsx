@@ -46,14 +46,16 @@ export function PublicFooter({ locale, dict }: PublicFooterProps) {
         </div>
       </footer>
 
-      <Link
-        href={`/${locale}/contact`}
+      <a
+        href="https://wa.me/252619515497"
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={dict.common.whatsapp}
         className="fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-success text-on-success shadow-lg hover:opacity-95 transition-opacity btn-press"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
         <span className="text-label-md font-label">{dict.common.whatsapp}</span>
-      </Link>
+      </a>
     </>
   );
 }

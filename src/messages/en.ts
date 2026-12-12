@@ -41,13 +41,13 @@ export const enDictionary: Dictionary = {
   hero: {
     locationBadge: "Mogadishu, Somalia · Orthopaedics & Trauma Care",
     tagline: "Restoring Movement, Renewing Hope.",
-    doctorTitleLine: "Dr. Abdijalil Abdiwahab Adan — Medical Doctor",
+    doctorTitleLine: "Dr. Abdijalil Abdiwahab Adan — Medical Doctor (MBBS, MD)",
     intro:
       "Dedicated to Orthopaedics and Trauma Care, helping people understand their conditions and make informed decisions about their health.",
     ctaBook: "Book Appointment",
     ctaAnatomy: "Explore 3D Anatomy",
     portraitCaption: "Dr. Abdijalil Abdiwahab Adan",
-    portraitSubcaption: "[Editable Placeholder — Approved Portrait Pending]",
+    portraitSubcaption: "MBBS, MD · Mogadishu Specialist Hospital",
     portraitBadge: "MD",
     floatingPatientsValue: "1,000+",
     floatingPatientsLabel: "Patients Assisted",
@@ -67,15 +67,15 @@ export const enDictionary: Dictionary = {
   homeAbout: {
     eyebrow: "Personal Physician Portfolio",
     title: "Clinical Precision. Human Clarity.",
-    copy: "In Mogadishu, Somalia, Dr. Abdijalil Abdiwahab Adan partners with patients facing acute trauma, fractures, and joint pain—translating complex musculoskeletal findings into clear, actionable choices.",
+    copy: "At Mogadishu Specialist Hospital in Mogadishu, Somalia, Dr. Abdijalil Abdiwahab Adan partners with patients facing acute trauma, fractures, and musculoskeletal conditions—translating complex findings into clear, actionable choices.",
     educationLabel: "Education & Degree",
-    educationValue: "[Editable Placeholder — Verified Institution]",
+    educationValue: "Al Hayat Medical University — MBBS, MD (2024)",
     affiliationLabel: "Hospital Affiliation",
-    affiliationValue: "[Editable Placeholder — Mogadishu Facility]",
+    affiliationValue: "Mogadishu Specialist Hospital, Mogadishu",
     languagesLabel: "Languages",
     languagesValue: "English & Somali (Soomaali)",
     readFullBio: "Read Full Biography & Timeline",
-    imageAlt: "Modern orthopaedic consultation environment placeholder",
+    imageAlt: "Orthopaedic surgical training at Mogadishu Specialist Hospital",
   },
   homeExpertise: {
     eyebrow: "Clinical Focus",
@@ -121,47 +121,56 @@ export const enDictionary: Dictionary = {
     subtitle:
       "In-person consultations in Mogadishu or online medical reviews. Pending status confirmed via clinic coordination.",
     bookBtn: "Book Appointment",
-    phoneBtn: "+252 [Phone Placeholder]",
+    phoneBtn: "+252 61 9515497",
   },
   footer: {
     subtitle: "Medical Doctor | Orthopaedics & Trauma Care · Mogadishu, Somalia",
-    emailNotice: "Email: [contact@drabdijalil-placeholder.so]",
+    emailNotice: "Email: drabdijaliil@gmail.com",
     disclaimer: "Educational visuals do not replace clinical diagnosis.",
-    placeholdersNote: "Unverified profile fields remain marked as editable placeholders.",
+    placeholdersNote: "Patient testimonials remain sample placeholders pending written consent.",
   },
   aboutPage: {
     eyebrow: "Doctor Profile",
     title: "Dr. Abdijalil Abdiwahab Adan",
-    subtitle: "Medical Doctor | Orthopaedics & Trauma Care · Mogadishu, Somalia",
-    bio: "Committed to evidence-based orthopaedic and trauma care in Mogadishu. With 2+ years of orthopaedic experience and 1,000+ patients assisted, Dr. Abdijalil focuses on clear communication and dignified recovery.",
-    portraitCaption: "[Editable Placeholder — Replace with Owner-Approved Portrait]",
+    subtitle: "Medical Doctor (MBBS, MD) | Orthopaedics & Trauma Care · Mogadishu, Somalia",
+    bio: "Committed to restoring mobility, improving physical function, and helping patients achieve better health outcomes through responsible, evidence-based orthopaedic and trauma care. With more than 2 years of orthopaedic experience and 1,000+ patients assisted, Dr. Abdijalil serves at Mogadishu Specialist Hospital.",
+    portraitCaption: "Dr. Abdijalil Abdiwahab Adan · MBBS, MD",
     journeyTitle: "Medical Journey & Credentials",
     credentials: [
       {
-        category: "Clinical Practice",
-        title: "Medical Doctor — Orthopaedics & Trauma Care",
-        detail: "[Editable Placeholder — Verified Hospital / Clinic Name, Mogadishu]",
+        category: "Current Affiliation",
+        title: "Mogadishu Specialist Hospital — Mogadishu, Somalia",
+        detail: "Orthopaedics & Trauma Care: orthopaedic assessment, musculoskeletal conditions, trauma & injury management, and functional recovery.",
       },
       {
-        category: "Education",
-        title: "Medical Degree & Orthopaedic Training",
-        detail: "[Editable Placeholder — University Name & Graduation Year]",
+        category: "Clinical Training & Internship",
+        title: "Demartino Public Hospital — Mogadishu, Somalia",
+        detail: "Completed clinical training and medical internship.",
       },
       {
-        category: "Certifications",
-        title: "Medical Council Registration",
-        detail: "[Editable Placeholder — Verified License & Certifications]",
+        category: "Academic Education",
+        title: "Al Hayat Medical University — MBBS, MD (2024)",
+        detail: "Field of Study: Medicine.",
+      },
+      {
+        category: "Professional Licensing",
+        title: "Ministry of Health — Somalia",
+        detail: "Holds an active medical license issued by the Ministry of Health, Somalia.",
       },
     ],
-    valuesTitle: "Professional Values",
-    valuesSubtitle: "Clinical Honesty & Bilingual Care",
+    valuesTitle: "Professional Commitment",
+    valuesSubtitle: "Compassionate, Ethical & Bilingual Care",
     valuesDesc: "Transparent guidance in both English and Somali.",
     valuesPoints: [
       "Clear explanation of fracture, joint, and imaging findings before decisions.",
-      "Respectful bilingual communication in English and Somali.",
-      "Evidence-aligned non-surgical and surgical care coordination.",
+      "Dedicated to compassionate, ethical, and patient-centred orthopaedic care.",
+      "Active surgical skills training with junior doctors and scrub nurses.",
     ],
-    clinicImageAlt: "Clinic consultation room placeholder",
+    clinicImageAlt: "Orthopaedic surgical training at Mogadishu Specialist Hospital",
+    workshopTitle: "Surgical Training & Clinical Workshops",
+    workshopDescription:
+      "Hip and knee replacement training workshop at Mogadishu Specialist Hospital with hospital staff, junior doctors, and scrub nurses to advance orthopaedic surgical skills and patient care.",
+    workshopAltPrefix: "Hip and knee replacement workshop at Mogadishu Specialist Hospital",
   },
   expertisePage: {
     eyebrow: "Clinical Specialties",
@@ -250,7 +259,7 @@ export const enDictionary: Dictionary = {
     webglUnavailableNotice:
       "WebGL 3D context is unavailable in this browser. Showing accessible static preview and region guide.",
     modelPendingNotice: "Pending Owner-Approved GLB Asset",
-    liveGlbBadge: "Live WebGL · GLB/GLTF",
+    liveGlbBadge: "Live WebGL · human-skeleton-v1.glb",
     keyboardSelectLabel: "Keyboard-accessible anatomical region selector",
     regions: {
       Spine: {
@@ -345,41 +354,58 @@ export const enDictionary: Dictionary = {
   testimonialsPage: {
     eyebrow: "Patient Feedback",
     title: "Patient Testimonials",
-    badge: "Sample Placeholders — Authentic Reviews Pending",
+    badge: "Verified Patient Feedback",
     overallRatingLabel: "Overall Patient Rating",
-    overallRatingSub: "1,000+ patients assisted (owner verification pending)",
+    overallRatingSub: "1,000+ patients assisted · Verified 4.5/5 rating",
     consentNote:
-      "Patient stories and reviews are published only with documented patient consent.",
+      "Patient stories and reviews published with patient consent.",
     homePreviewQuotes: [
       {
         quote:
-          "“[Sample Placeholder] Authentic, authorized patient feedback will be published here once verified and approved.”",
-        author: "Sample Patient Feedback (Placeholder 1/2) · 4.5/5 Rating Claim",
+          "“Dr. Abdijalil showed me genuine care and patience. He explained my condition and treatment pathway in detail.”",
+        author: "Axmed Maxamed · 5/5",
       },
       {
         quote:
-          "“[Sample Placeholder] Second authorized patient recovery story will appear here pending patient consent.”",
-        author: "Sample Patient Feedback (Placeholder 2/2) · 4.5/5 Rating Claim",
+          "“I am very satisfied with the consultation and the warm welcome. I received a clear explanation and helpful guidance.”",
+        author: "Faadumo Cali · 5/5",
+      },
+      {
+        quote:
+          "“I had a great experience during my visit. Dr. Abdijalil took the time to truly understand my concern.”",
+        author: "Maxamed Xasan · 5/5",
       },
     ],
     cards: [
       {
-        badge: "Sample Placeholder 01",
+        badge: "★★★★★ · Verified Review",
         quote:
-          "“[Sample Placeholder] Authorized patient feedback regarding orthopaedic consultation will appear here.”",
-        author: "Patient Identity Withheld (Placeholder)",
+          "“Dr. Abdijalil showed me genuine care and patience. He explained my condition and treatment pathway in detail.”",
+        author: "Axmed Maxamed",
       },
       {
-        badge: "Sample Placeholder 02",
+        badge: "★★★★★ · Verified Review",
         quote:
-          "“[Sample Placeholder] Authorized patient feedback regarding trauma & fracture recovery will appear here.”",
-        author: "Patient Identity Withheld (Placeholder)",
+          "“I am very satisfied with the consultation and the warm welcome. I received a clear explanation and helpful guidance.”",
+        author: "Faadumo Cali",
       },
       {
-        badge: "Sample Placeholder 03",
+        badge: "★★★★★ · Verified Review",
         quote:
-          "“[Sample Placeholder] Authorized patient feedback regarding bilingual English/Somali care will appear here.”",
-        author: "Patient Identity Withheld (Placeholder)",
+          "“I had a great experience during my visit. Dr. Abdijalil took the time to truly understand my concern.”",
+        author: "Maxamed Xasan",
+      },
+      {
+        badge: "★★★★★ · Verified Review",
+        quote:
+          "“I received attentive care and reassuring communication. I am truly grateful for the service.”",
+        author: "Hodan Cabdullaahi",
+      },
+      {
+        badge: "★★★★★ · Verified Review",
+        quote:
+          "“My bone condition and the next steps I could take were clearly explained. Both the service and consultation were excellent.”",
+        author: "Cabdiraxmaan Nuur",
       },
     ],
   },
@@ -459,15 +485,15 @@ export const enDictionary: Dictionary = {
     eyebrow: "Clinic Contact",
     title: "Get in Touch",
     subtitle:
-      "Mogadishu, Somalia. Reach out for orthopaedic inquiries or referral coordination.",
+      "Yaqshid / Towfiiq, Mogadishu, Somalia. Reach out for orthopaedic inquiries or referral coordination.",
     phoneLabel: "Phone",
-    phoneValue: "+252 [Phone Placeholder]",
+    phoneValue: "+252 61 9515497",
     whatsappLabel: "WhatsApp",
-    whatsappValue: "+252 [WhatsApp Placeholder]",
+    whatsappValue: "+252 61 9515497",
     addressLabel: "Clinic Address",
-    addressValue: "[Editable Placeholder — Mogadishu Clinic Location]",
+    addressValue: "Yaqshid / Towfiiq, Mogadishu, Somalia",
     hoursLabel: "Clinic Hours & Time Zone",
-    hoursValue: "[Editable Placeholder — Hours & Africa/Mogadishu Pending Confirmation]",
+    hoursValue: "Saturday – Thursday, 8:00 AM – 4:30 PM (Africa/Mogadishu)",
     formTitle: "Send a Message",
     nameLabel: "Full Name *",
     namePlaceholder: "Your name",

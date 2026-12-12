@@ -128,6 +128,9 @@ export interface Dictionary {
     valuesDesc: string;
     valuesPoints: string[];
     clinicImageAlt: string;
+    workshopTitle: string;
+    workshopDescription: string;
+    workshopAltPrefix: string;
   };
   expertisePage: {
     eyebrow: string;

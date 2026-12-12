@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/messages";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -48,25 +48,46 @@ export default async function ContactPage({
           </div>
 
           <div className="flex flex-col gap-4">
-            <div className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+            <a
+              href="tel:+252619515497"
+              className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary-teal transition-colors flex items-center gap-3"
+            >
               <Phone className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
               <div>
                 <p className="text-label-md font-label">{c.phoneLabel}</p>
-                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                   {c.phoneValue}
                 </p>
               </div>
-            </div>
+            </a>
 
-            <div className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+            <a
+              href="https://wa.me/252619515497"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary-teal transition-colors flex items-center gap-3"
+            >
               <MessageCircle className="w-5 h-5 text-success shrink-0" aria-hidden="true" />
               <div>
                 <p className="text-label-md font-label">{c.whatsappLabel}</p>
-                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                   {c.whatsappValue}
                 </p>
               </div>
-            </div>
+            </a>
+
+            <a
+              href="mailto:drabdijaliil@gmail.com"
+              className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-primary-teal transition-colors flex items-center gap-3"
+            >
+              <Mail className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
+              <div>
+                <p className="text-label-md font-label">Email</p>
+                <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  drabdijaliil@gmail.com
+                </p>
+              </div>
+            </a>
 
             <div className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
               <MapPin className="w-5 h-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />

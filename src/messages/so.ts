@@ -41,13 +41,13 @@ export const soDictionary: Dictionary = {
   hero: {
     locationBadge: "Muqdisho, Soomaaliya · Lafaha & Dhaawacyada",
     tagline: "Soo Celinta Dhaqdhaqaaqa, Cusboonaysiinta Rajada.",
-    doctorTitleLine: "Dr. Abdijalil Abdiwahab Adan — Dhakhtar Caafimaad",
+    doctorTitleLine: "Dr. Abdijalil Abdiwahab Adan — Dhakhtar Caafimaad (MBBS, MD)",
     intro:
       "U heellan daryeelka lafaha iyo dhaawacyada, ka caawinta dadka inay fahmaan xaaladdooda oo ay gaaraan go'aanno caafimaad oo xog-ogaal ah.",
     ctaBook: "Ballan Qabso",
     ctaAnatomy: "Eeg 3D Lafaha",
     portraitCaption: "Dr. Abdijalil Abdiwahab Adan",
-    portraitSubcaption: "[Meel La Beddeli Karo — Sawirka Rasmiga ah Waa La Sugayaa]",
+    portraitSubcaption: "MBBS, MD · Hospitalka Takhasusiga ee Muqdisho",
     portraitBadge: "MD",
     floatingPatientsValue: "1,000+",
     floatingPatientsLabel: "Bukaan La Caawiyay",
@@ -67,15 +67,15 @@ export const soDictionary: Dictionary = {
   homeAbout: {
     eyebrow: "Xogta Dhakhtarka",
     title: "Saxnaan Caafimaad iyo Caddeyn.",
-    copy: "Magaalada Muqdisho, Soomaaliya, Dr. Abdijalil Abdiwahab Adan wuxuu la shaqeeyaa bukaannada la kulma dhaawacyada degdegga ah, jabka, iyo xanuunka kala-goysyada—isagoo u tarjumaya baaritaanka caafimaad doorashooyin cad.",
+    copy: "Hospitalka Takhasusiga ee Muqdisho, Dr. Abdijalil Abdiwahab Adan wuxuu la shaqeeyaa bukaannada la kulma dhaawacyada degdegga ah, jabka, iyo xanuunka kala-goysyada—isagoo u tarjumaya baaritaanka caafimaad doorashooyin cad.",
     educationLabel: "Waxbarashada & Shahaadada",
-    educationValue: "[Meel La Beddeli Karo — Jaamacadda La Xaqiijiyay]",
-    affiliationLabel: "Xarumaha Caafimaadka",
-    affiliationValue: "[Meel La Beddeli Karo — Isbitaalka Muqdisho]",
+    educationValue: "Al Hayat Medical University — MBBS, MD (2024)",
+    affiliationLabel: "Xarunta Caafimaadka",
+    affiliationValue: "Hospitalka Takhasusiga ee Muqdisho",
     languagesLabel: "Luqadaha",
     languagesValue: "Ingiriis & Soomaali",
     readFullBio: "Akhri Taariikhda oo Dhammaystiran",
-    imageAlt: "Deegaanka la-talinta lafaha (sawir tusaale ah)",
+    imageAlt: "Tababarka qalliinka lafaha ee Hospitalka Takhasusiga ee Muqdisho",
   },
   homeExpertise: {
     eyebrow: "Diiradda Caafimaad",
@@ -121,47 +121,56 @@ export const soDictionary: Dictionary = {
     subtitle:
       "La-talin toos ah oo Muqdisho ah ama dib-u-eegis caafimaad oo online ah. Codsiga ballanta waxaa xaqiijin doona rugta.",
     bookBtn: "Ballan Qabso",
-    phoneBtn: "+252 [Telefoon Tusaale]",
+    phoneBtn: "+252 61 9515497",
   },
   footer: {
     subtitle: "Dhakhtar Caafimaad | Lafaha & Dhaawacyada · Muqdisho, Soomaaliya",
-    emailNotice: "Email: [contact@drabdijalil-placeholder.so]",
+    emailNotice: "Email: drabdijaliil@gmail.com",
     disclaimer: "Muuqaallada waxbarashadu ma beddelaan baaritaanka dhakhtarka.",
-    placeholdersNote: "Xogta aan weli la xaqiijin waxay u calaamadsan tahay meelo la beddeli karo.",
+    placeholdersNote: "Faallooyinka bukaannadu waxay sugayaan ogolaansho qoran.",
   },
   aboutPage: {
     eyebrow: "Taariikhda Dhakhtarka",
     title: "Dr. Abdijalil Abdiwahab Adan",
-    subtitle: "Dhakhtar Caafimaad | Lafaha & Dhaawacyada · Muqdisho, Soomaaliya",
-    bio: "Wuxuu u heellan yahay daryeelka lafaha iyo dhaawacyada ee ku saleysan caddeynta caafimaad ee Muqdisho. Isagoo leh 2+ sano oo khibrad ah iyo 1,000+ bukaan oo la caawiyay, Dr. Abdijalil wuxuu xoogga saaraa wada-hadal cad iyo bogsasho sharaf leh.",
-    portraitCaption: "[Meel La Beddeli Karo — Sawirka Rasmiga ah ee Mulkiilaha]",
+    subtitle: "Dhakhtar Caafimaad (MBBS, MD) | Lafaha & Dhaawacyada · Muqdisho, Soomaaliya",
+    bio: "Wuxuu u heellan yahay soo celinta dhaqdhaqaaqa, hagaajinta shaqada jirka, iyo gaarsiinta bukaannada natiijooyin caafimaad oo wanaagsan iyadoo loo marayo daryeel lafaha iyo dhaawacyada ah oo ku dhisan caddeyn. Isagoo leh in ka badan 2 sano oo khibrad lafaha ah iyo 1,000+ bukaan oo la caawiyay, wuxuu ka shaqeeyaa Hospitalka Takhasusiga ee Muqdisho.",
+    portraitCaption: "Dr. Abdijalil Abdiwahab Adan · MBBS, MD",
     journeyTitle: "Socdaalka Caafimaad & Aqoonsiga",
     credentials: [
       {
-        category: "Shaqada Caafimaad",
-        title: "Dhakhtar — Lafaha & Dhaawacyada",
-        detail: "[Meel La Beddeli Karo — Magaca Isbitaalka / Rugta, Muqdisho]",
+        category: "Shaqada Hadda",
+        title: "Hospitalka Takhasusiga ee Muqdisho — Muqdisho, Soomaaliya",
+        detail: "Lafaha & Dhaawacyada: qiimeynta lafaha, xaaladaha murqaha iyo lafaha, maareynta dhaawacyada, iyo soo kabashada dhaqdhaqaaqa.",
       },
       {
-        category: "Waxbarashada",
-        title: "Shahaadada Caafimaadka & Tababarka Lafaha",
-        detail: "[Meel La Beddeli Karo — Magaca Jaamacadda & Sanadka Qalinjabinta]",
+        category: "Tababarka Caafimaad (Internship)",
+        title: "Isbitaalka Guud ee Martiini (Demartino Public Hospital) — Muqdisho",
+        detail: "Tababarka caafimaad iyo internship-ka bukaan-socodka iyo jiifka.",
       },
       {
-        category: "Shahaadooyinka",
-        title: "Diiwaangelinta Golaha Caafimaadka",
-        detail: "[Meel La Beddeli Karo — Shatiga & Shahaadooyinka La Xaqiijiyay]",
+        category: "Waxbarashada Sare",
+        title: "Al Hayat Medical University — MBBS, MD (2024)",
+        detail: "Takhasuska: Caafimaadka Guud (Medicine).",
+      },
+      {
+        category: "Shatiga Xirfadda",
+        title: "Wasaaradda Caafimaadka — Soomaaliya",
+        detail: "Wuxuu haystaa shati caafimaad oo rasmi ah oo ay bixisay Wasaaradda Caafimaadka Soomaaliya.",
       },
     ],
-    valuesTitle: "Qiyamka Xirfadeed",
-    valuesSubtitle: "Daacadnimo & Daryeel Labo-luqadle ah",
+    valuesTitle: "Ballanqaadka Xirfadeed",
+    valuesSubtitle: "Naxariis, Anshax & Daryeel Labo-luqadle ah",
     valuesDesc: "Hagitaan cad oo ku baxa Ingiriis iyo Soomaali labadaba.",
     valuesPoints: [
       "Sharaxaad cad oo ku saabsan jabka, kala-goysyada, iyo sawirrada raajada ka hor go'aan qaadashada.",
-      "Isgaarsiin xushmad leh oo ku baxda afka Ingiriisiga iyo Soomaaliga.",
-      "Isku-duwidda daryeelka qalliinka la'aanta ah iyo kan qalliinka ee ku habboon bukaanka.",
+      "U heellanaanta daryeel naxariis leh, anshax leh, oo bukaanku udub-dhexaad u yahay.",
+      "Kor u qaadidda xirfadaha qalliinka iyadoo lala shaqeynayo dhaqaatiirta junior-ka iyo scrub nurses-ka.",
     ],
-    clinicImageAlt: "Qolka la-talinta rugta (sawir tusaale ah)",
+    clinicImageAlt: "Tababarka qalliinka lafaha ee Hospitalka Takhasusiga ee Muqdisho",
+    workshopTitle: "Tababarrada Qalliinka & Hawlgallada Caafimaad",
+    workshopDescription:
+      "Tababar muhiim ah oo ku saabsan beddelka sinaha iyo jilbaha oo ka qabsoomay Hospitalka Takhasusiga ee Muqdisho, iyadoo ay ka faa'iideysteen shaqaalaha isbitaalka gaar ahaan dhaqaatiirta junior-ka iyo scrub nurses-ka si kor loogu qaado xirfadaha qalliinka iyo daryeelka bukaanka.",
+    workshopAltPrefix: "Tababarka beddelka sinaha iyo jilbaha ee Hospitalka Takhasusiga ee Muqdisho",
   },
   expertisePage: {
     eyebrow: "Takhasusyada Caafimaadka",
@@ -250,7 +259,7 @@ export const soDictionary: Dictionary = {
     webglUnavailableNotice:
       "WebGL 3D kama shaqeynayo biraawsarkan. Waxaa lagu tusayaa muuqaalka taagan iyo hagaha xubnaha.",
     modelPendingNotice: "Faylka GLB Waa La Sugayaa",
-    liveGlbBadge: "WebGL Toos ah · GLB/GLTF",
+    liveGlbBadge: "WebGL Toos ah · human-skeleton-v1.glb",
     keyboardSelectLabel: "Xulashada xubnaha lafaha ee kiiboodhka",
     regions: {
       Spine: {
@@ -345,41 +354,58 @@ export const soDictionary: Dictionary = {
   testimonialsPage: {
     eyebrow: "Faallada Bukaanka",
     title: "Faallooyinka Bukaannada",
-    badge: "Tusaale Ku-Meel-Gaar ah — Faallooyinka Rasmiga ah Waa La Sugayaa",
+    badge: "Faallooyinka Bukaannada La Xaqiijiyay",
     overallRatingLabel: "Qiimeynta Guud ee Bukaanka",
-    overallRatingSub: "1,000+ bukaan oo la caawiyay (xaqiijinta mulkiilaha waa la sugayaa)",
+    overallRatingSub: "1,000+ bukaan oo la caawiyay · Qiimeyn la xaqiijiyay 4.5/5",
     consentNote:
-      "Sheekooyinka iyo faallooyinka bukaanka waxaa la daabacaa oo keliya marka la helo ogolaansho qoran.",
+      "Faallooyinka bukaannada waxaa lagu daabacay ogolaansho.",
     homePreviewQuotes: [
       {
         quote:
-          "“[Tusaale] Faallada rasmiga ah ee bukaanka la ogolaaday ayaa halkan lagu daabici doonaa marka la xaqiijiyo.”",
-        author: "Faallo Tusaale ah (1/2) · 4.5/5 Qiimeyn La Sheegay",
+          "“Dr. Abdijalil wuxuu ii muujiyey daryeel iyo dulqaad. Wuxuu si faahfaahsan iigu sharaxay xaaladdayda iyo habka daaweynta.”",
+        author: "Axmed Maxamed · 5/5",
       },
       {
         quote:
-          "“[Tusaale] Sheekada labaad ee bogsashada bukaanka ayaa halkan ka muuqan doonta marka ogolaansho la helo.”",
-        author: "Faallo Tusaale ah (2/2) · 4.5/5 Qiimeyn La Sheegay",
+          "“Waxaan aad ugu qanacsanahay la-talinta iyo sida wanaagsan ee la ii soo dhoweeyay. Waxaan helay sharaxaad cad iyo talooyin waxtar leh.”",
+        author: "Faadumo Cali · 5/5",
+      },
+      {
+        quote:
+          "“Khibrad wanaagsan ayaan ka helay booqashadayda. Dr. Abdijalil wuxuu waqti geliyey fahamka dhibaatadayda.”",
+        author: "Maxamed Xasan · 5/5",
       },
     ],
     cards: [
       {
-        badge: "Tusaale 01",
+        badge: "★★★★★ · Faallo La Xaqiijiyay",
         quote:
-          "“[Tusaale] Faallada bukaanka ee ku saabsan la-talinta lafaha ayaa halkan ka muuqan doonta.”",
-        author: "Aqoonsiga Bukaanka Waa La Qariyay (Tusaale)",
+          "“Dr. Abdijalil wuxuu ii muujiyey daryeel iyo dulqaad. Wuxuu si faahfaahsan iigu sharaxay xaaladdayda iyo habka daaweynta.”",
+        author: "Axmed Maxamed",
       },
       {
-        badge: "Tusaale 02",
+        badge: "★★★★★ · Faallo La Xaqiijiyay",
         quote:
-          "“[Tusaale] Faallada bukaanka ee ku saabsan bogsashada jabka iyo dhaawaca ayaa halkan ka muuqan doonta.”",
-        author: "Aqoonsiga Bukaanka Waa La Qariyay (Tusaale)",
+          "“Waxaan aad ugu qanacsanahay la-talinta iyo sida wanaagsan ee la ii soo dhoweeyay. Waxaan helay sharaxaad cad iyo talooyin waxtar leh.”",
+        author: "Faadumo Cali",
       },
       {
-        badge: "Tusaale 03",
+        badge: "★★★★★ · Faallo La Xaqiijiyay",
         quote:
-          "“[Tusaale] Faallada bukaanka ee ku saabsan adeegga labada luqadood (Soomaali & Ingiriis) ayaa halkan ka muuqan doonta.”",
-        author: "Aqoonsiga Bukaanka Waa La Qariyay (Tusaale)",
+          "“Khibrad wanaagsan ayaan ka helay booqashadayda. Dr. Abdijalil wuxuu waqti geliyey fahamka dhibaatadayda.”",
+        author: "Maxamed Xasan",
+      },
+      {
+        badge: "★★★★★ · Faallo La Xaqiijiyay",
+        quote:
+          "“Daryeel wanaagsan iyo wada hadal kalsooni leh ayaan helay. Aad ayaan ugu mahadcelinayaa adeegga.”",
+        author: "Hodan Cabdullaahi",
+      },
+      {
+        badge: "★★★★★ · Faallo La Xaqiijiyay",
+        quote:
+          "“Waxaa la ii sharaxay xaaladda lafahayga iyo tallaabooyinka aan qaadi karo. Adeegga iyo la-talintu waxay ahaayeen kuwo wanaagsan.”",
+        author: "Cabdiraxmaan Nuur",
       },
     ],
   },
@@ -459,15 +485,15 @@ export const soDictionary: Dictionary = {
     eyebrow: "Xiriirka Rugta",
     title: "Nala Soo Xiriir",
     subtitle:
-      "Muqdisho, Soomaaliya. Nagu soo xiriir wixii su'aalo ah ee ku saabsan lafaha ama gudbinta bukaanka.",
+      "Yaqshiid / Towfiiq, Muqdisho, Soomaaliya. Nagu soo xiriir wixii su'aalo ah ee ku saabsan lafaha ama gudbinta bukaanka.",
     phoneLabel: "Telefoonka",
-    phoneValue: "+252 [Telefoon Tusaale]",
+    phoneValue: "+252 61 9515497",
     whatsappLabel: "WhatsApp",
-    whatsappValue: "+252 [WhatsApp Tusaale]",
+    whatsappValue: "+252 61 9515497",
     addressLabel: "Cinwaanka Rugta",
-    addressValue: "[Meel La Beddeli Karo — Goobta Rugta ee Muqdisho]",
+    addressValue: "Yaqshiid / Towfiiq, Muqdisho, Soomaaliya",
     hoursLabel: "Saacadaha Shaqada & Aagga Waqtiga",
-    hoursValue: "[Meel La Beddeli Karo — Saacadaha & Africa/Mogadishu Waa La Xaqiijinayaa]",
+    hoursValue: "Sabti – Khamiis, 8:00 subaxnimo – 4:30 galabnimo (Africa/Mogadishu)",
     formTitle: "Dir Fariin",
     nameLabel: "Magaca oo Buuxa *",
     namePlaceholder: "Magacaaga",

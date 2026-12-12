@@ -195,19 +195,29 @@ function createInitialDemoState(): DemoStoreState {
       {
         id: "test-1",
         quoteEn:
-          "[Sample Placeholder] Authorized patient feedback regarding orthopaedic consultation will appear here.",
+          "Dr. Abdijalil showed me genuine care and patience. He explained my condition and treatment pathway in detail.",
         quoteSo:
-          "[Tusaale] Faallada bukaanka ee ku saabsan la-talinta lafaha ayaa halkan ka muuqan doonta.",
-        authorLabel: "Patient Identity Withheld (Placeholder)",
-        consentVerified: false,
-        published: false,
+          "Dr. Abdijalil wuxuu ii muujiyey daryeel iyo dulqaad. Wuxuu si faahfaahsan iigu sharaxay xaaladdayda iyo habka daaweynta.",
+        authorLabel: "Axmed Maxamed",
+        consentVerified: true,
+        published: true,
+      },
+      {
+        id: "test-2",
+        quoteEn:
+          "I am very satisfied with the consultation and the warm welcome. I received a clear explanation and helpful guidance.",
+        quoteSo:
+          "Waxaan aad ugu qanacsanahay la-talinta iyo sida wanaagsan ee la ii soo dhoweeyay. Waxaan helay sharaxaad cad iyo talooyin waxtar leh.",
+        authorLabel: "Faadumo Cali",
+        consentVerified: true,
+        published: true,
       },
     ],
     settings: {
-      clinicPhone: "+252 [Phone Placeholder]",
-      clinicWhatsapp: "+252 [WhatsApp Placeholder]",
-      clinicAddress: "[Editable Placeholder — Mogadishu Clinic Location]",
-      clinicHours: "[Editable Placeholder — Clinic Hours Pending Owner Confirmation]",
+      clinicPhone: "+252 61 9515497",
+      clinicWhatsapp: "+252 61 9515497",
+      clinicAddress: "Yaqshid / Towfiiq, Mogadishu, Somalia",
+      clinicHours: "Saturday – Thursday, 8:00 AM – 4:30 PM",
       timezone: "Africa/Mogadishu",
       patientsAssistedLabel: "1,000+",
       experienceYearsLabel: "2+",

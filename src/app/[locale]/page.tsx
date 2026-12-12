@@ -85,9 +85,9 @@ export default async function HomePage({
                 data-hero-portrait
                 className="relative rounded-xl overflow-hidden border-2 border-aqua-teal bg-deep-teal shadow-xl"
               >
-                <div className="relative w-full aspect-[4/5] lg:aspect-[3/4]">
+                <div className="relative w-full aspect-[4/5] lg:aspect-[3/4] bg-gradient-to-b from-soft-mint/95 via-light-aqua/80 to-primary-teal/35">
                   <Image
-                    src="/images/doctor-portrait-placeholder.svg"
+                    src="/images/dr-abdijalil-portrait.png"
                     alt={`${dict.meta.doctorName} — ${dict.hero.portraitSubcaption}`}
                     fill
                     priority
@@ -230,7 +230,7 @@ export default async function HomePage({
             <ParallaxImageFrame className="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant shadow-md">
               <div data-parallax-img className="relative w-full aspect-[16/10]">
                 <Image
-                  src="/images/clinic-environment-placeholder.svg"
+                  src="/images/training-hip-knee-2.jpg"
                   alt={dict.homeAbout.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 600px"
