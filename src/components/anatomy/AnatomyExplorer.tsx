@@ -201,9 +201,9 @@ export function AnatomyExplorer({
             data-model-status={modelReady ? "live-glb" : "fallback-pending-asset"}
             className="lg:col-span-6 p-4 sm:p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline flex flex-col gap-4"
           >
-            <div className="w-full flex flex-wrap items-center justify-between gap-2 text-label-sm text-aqua-teal">
-              <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm">
-                <span className="w-2 h-2 rounded-full bg-secondary-teal" />
+            <div className="w-full flex flex-wrap items-center justify-between gap-2 text-label-sm text-aqua-teal min-w-0">
+              <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm min-w-0 break-all sm:break-normal">
+                <span className="w-2 h-2 rounded-full bg-secondary-teal shrink-0" />
                 <span>
                   {viewPreset === "anterior"
                     ? dict.anatomy.anteriorBtn
@@ -270,7 +270,7 @@ export function AnatomyExplorer({
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-deep-teal/95 border border-dark-outline text-label-sm text-light-aqua">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded bg-deep-teal/95 border border-dark-outline text-label-sm text-light-aqua">
               <span>
                 {!webglAvailable
                   ? dict.anatomy.webglUnavailableNotice
@@ -279,7 +279,7 @@ export function AnatomyExplorer({
                     : dict.anatomy.fallbackNotice}
               </span>
               {!modelReady && (
-                <span className="font-mono text-mono-sm text-aqua-teal shrink-0">
+                <span className="font-mono text-mono-sm text-aqua-teal">
                   {dict.anatomy.modelPendingNotice}
                 </span>
               )}

@@ -45,10 +45,10 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <div lang={locale} className="min-h-screen flex flex-col">
+    <div lang={locale} className="min-h-screen flex flex-col overflow-x-clip">
       <ScrollProgress />
       <PublicHeader locale={locale} dict={dict} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-clip">{children}</main>
       <PublicFooter locale={locale} dict={dict} />
     </div>
   );

@@ -53,19 +53,19 @@ export function PublicHeader({ locale, dict }: PublicHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-deep-teal text-soft-mint border-b border-dark-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-gutter-md lg:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2.5 lg:gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-teal rounded-md"
+          className="flex items-center gap-2 lg:gap-3 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua-teal rounded-md"
         >
-          <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-label-lg sm:text-title-md shrink-0">
             AA
           </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-md text-soft-mint leading-tight">
+          <div className="flex flex-col min-w-0">
+            <span className="font-headline text-label-lg sm:text-title-md text-soft-mint leading-tight truncate">
               {dict.meta.doctorShort}
             </span>
-            <span className="text-label-sm text-aqua-teal">
+            <span className="hidden sm:block text-label-sm text-aqua-teal truncate">
               {dict.meta.specialtySubtitle}
             </span>
           </div>
