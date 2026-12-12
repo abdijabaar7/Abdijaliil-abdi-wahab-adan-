@@ -41,7 +41,12 @@ export function AdminLoginForm({
         }),
       });
       if (!res.ok) {
-        setError(a.invalidCredentials);
+        const payload = (await res.json().catch(() => null)) as { error?: string } | null;
+        if (res.status >= 500 || payload?.error === "Authentication service is not configured") {
+          setError(payload?.error || a.invalidCredentials);
+        } else {
+          setError(a.invalidCredentials);
+        }
         return;
       }
       router.push("/admin/dashboard");
