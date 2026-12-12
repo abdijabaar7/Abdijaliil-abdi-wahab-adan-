@@ -8,6 +8,9 @@ export function isSupabaseConfigured(): boolean {
 
 export function isLocalDemoMode(): boolean {
   if (isSupabaseConfigured()) return false;
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
   return process.env.ENABLE_LOCAL_DEMO_MODE !== "false";
 }
 
