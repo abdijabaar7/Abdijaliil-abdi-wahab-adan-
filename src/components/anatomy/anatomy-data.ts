@@ -16,11 +16,11 @@ export interface AnatomyRegionNode {
 
 export const ANATOMY_CAMERA_PRESETS = {
   anterior: {
-    position: [0, 0.02, 2.35] as [number, number, number],
+    position: [0, 0.04, 2.95] as [number, number, number],
     target: [0, 0.0, 0] as [number, number, number],
   },
   posterior: {
-    position: [0, 0.02, -2.35] as [number, number, number],
+    position: [0, 0.04, -2.95] as [number, number, number],
     target: [0, 0.0, 0] as [number, number, number],
   },
 };

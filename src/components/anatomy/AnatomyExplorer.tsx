@@ -46,9 +46,11 @@ export function AnatomyExplorer({
     process.env.NEXT_PUBLIC_SKELETON_MODEL_URL || "/models/human-skeleton-v1.glb";
 
   const [selectedRegion, setSelectedRegion] = useState<AnatomyRegionKey>(initialRegion);
+  const [focusMode, setFocusMode] = useState<"overview" | "region">("overview");
   const [viewPreset, setViewPreset] = useState<"anterior" | "posterior">("anterior");
   const [zoom, setZoom] = useState<number>(1.0);
   const [angle, setAngle] = useState<number>(0);
+  const [cameraVersion, setCameraVersion] = useState<number>(0);
   const [rigOffset, setRigOffset] = useState<{ tx: number; ty: number }>({
     tx: 0,
     ty: 0,
@@ -90,6 +92,8 @@ export function AnatomyExplorer({
 
   function handleSelectRegion(region: AnatomyRegionKey) {
     setSelectedRegion(region);
+    setFocusMode("region");
+    setCameraVersion((v) => v + 1);
     const cfg = ANATOMY_REGION_CONFIG[region];
     setZoom(cfg.fallbackRig.scale);
     setRigOffset({ tx: cfg.fallbackRig.tx, ty: cfg.fallbackRig.ty });
@@ -97,18 +101,24 @@ export function AnatomyExplorer({
 
   function handleViewPreset(next: "anterior" | "posterior") {
     setViewPreset(next);
+    setFocusMode("overview");
     setAngle(next === "posterior" ? 180 : 0);
+    setZoom(1.0);
+    setCameraVersion((v) => v + 1);
   }
 
   function handleZoomCycle() {
     setZoom((prev) => (prev >= 1.4 ? 1.0 : Number((prev + 0.2).toFixed(1))));
+    setCameraVersion((v) => v + 1);
   }
 
   function handleResetCamera() {
     setViewPreset("anterior");
+    setFocusMode("overview");
     setZoom(1.0);
     setAngle(0);
     setRigOffset({ tx: 0, ty: 0 });
+    setCameraVersion((v) => v + 1);
   }
 
   return (
@@ -202,18 +212,20 @@ export function AnatomyExplorer({
                 · <span>{activeData.referenceMesh}</span>
               </span>
               <span className="font-mono text-mono-sm tabular-nums text-light-aqua">
-                Cam {activeData.cameraTargetLabel} · {angle}°
+                Cam [{activeConfig.camera3D.map((v) => v.toFixed(2)).join(", ")}] · {angle}°
               </span>
             </div>
 
-            <div className="relative w-full aspect-[4/5] max-h-[520px] rounded-lg overflow-hidden bg-deep-teal border border-dark-outline flex items-center justify-center">
+            <div className="relative w-full aspect-[4/5] h-[480px] sm:h-[520px] rounded-lg overflow-hidden bg-deep-teal border border-dark-outline flex items-center justify-center">
               {modelReady && webglAvailable ? (
                 <DynamicSkeletonCanvas
                   modelUrl={modelUrl}
                   selectedRegion={selectedRegion}
+                  focusMode={focusMode}
                   viewPreset={viewPreset}
                   zoomFactor={zoom}
                   orbitAngleDeg={angle}
+                  cameraVersion={cameraVersion}
                   onSelectRegion={handleSelectRegion}
                   onLoadError={() => setModelReady(false)}
                 />
@@ -256,21 +268,21 @@ export function AnatomyExplorer({
                   })}
                 </div>
               )}
+            </div>
 
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded bg-deep-teal/95 border border-dark-outline flex flex-wrap items-center justify-between gap-2 text-label-sm text-light-aqua">
-                <span>
-                  {!webglAvailable
-                    ? dict.anatomy.webglUnavailableNotice
-                    : modelReady
-                      ? dict.anatomy.liveGlbBadge
-                      : dict.anatomy.fallbackNotice}
-                </span>
-                <span className="font-mono text-mono-sm text-aqua-teal shrink-0">
-                  {modelReady
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-deep-teal/95 border border-dark-outline text-label-sm text-light-aqua">
+              <span>
+                {!webglAvailable
+                  ? dict.anatomy.webglUnavailableNotice
+                  : modelReady
                     ? dict.anatomy.liveGlbBadge
-                    : dict.anatomy.modelPendingNotice}
+                    : dict.anatomy.fallbackNotice}
+              </span>
+              {!modelReady && (
+                <span className="font-mono text-mono-sm text-aqua-teal shrink-0">
+                  {dict.anatomy.modelPendingNotice}
                 </span>
-              </div>
+              )}
             </div>
 
             <div className="flex items-center gap-3">
@@ -283,7 +295,10 @@ export function AnatomyExplorer({
                 min={0}
                 max={360}
                 value={angle}
-                onChange={(e) => setAngle(Number(e.target.value))}
+                onChange={(e) => {
+                  setAngle(Number(e.target.value));
+                  setCameraVersion((v) => v + 1);
+                }}
                 aria-label={dict.anatomy.orbitLabel}
                 className="w-full accent-aqua-teal"
               />
