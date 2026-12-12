@@ -90,12 +90,8 @@ CREATE TABLE IF NOT EXISTS public.appointments (
   appointment_date date NOT NULL,
   start_time text NOT NULL,
   starts_at timestamptz NOT NULL,
-  ends_at timestamptz GENERATED ALWAYS AS (
-    starts_at + make_interval(mins => duration_minutes)
-  ) STORED,
-  period tstzrange GENERATED ALWAYS AS (
-    tstzrange(starts_at, starts_at + make_interval(mins => duration_minutes), '[)')
-  ) STORED,
+  ends_at timestamptz NOT NULL,
+  period tstzrange NOT NULL,
   notes text,
   status public.appointment_status NOT NULL DEFAULT 'pending',
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -208,6 +204,23 @@ CREATE INDEX IF NOT EXISTS idx_appointments_date_status ON public.appointments (
 CREATE INDEX IF NOT EXISTS idx_appointments_patient_id ON public.appointments (patient_id);
 CREATE INDEX IF NOT EXISTS idx_contact_messages_status_created ON public.contact_messages (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_services_active_sort ON public.services (is_active, sort_order);
+
+CREATE OR REPLACE FUNCTION public.compute_appointment_period()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  NEW.ends_at := NEW.starts_at + (NEW.duration_minutes * interval '1 minute');
+  NEW.period := tstzrange(NEW.starts_at, NEW.ends_at, '[)');
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_appointments_period
+  BEFORE INSERT OR UPDATE OF starts_at, duration_minutes
+  ON public.appointments
+  FOR EACH ROW
+  EXECUTE FUNCTION public.compute_appointment_period();
 
 -- 5. Updated-at Triggers
 CREATE TRIGGER trg_admin_users_updated_at BEFORE UPDATE ON public.admin_users FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -355,3 +368,10 @@ CREATE POLICY "Admins insert audit logs"
   ON public.audit_logs FOR INSERT
   TO authenticated
   WITH CHECK (private.is_active_admin());
+
+-- 9. Explicit Role Grants for Supabase Data API (RLS still governs row access)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT ON public.doctor_profiles, public.services, public.testimonials, public.gallery, public.site_settings, public.schedules TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.admin_users, public.patients, public.appointments, public.schedules, public.doctor_profiles, public.services, public.testimonials, public.gallery, public.contact_messages, public.site_settings, public.audit_logs TO authenticated;
