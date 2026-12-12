@@ -40,7 +40,7 @@ export function HomeTestimonialsSection({ dict }: { dict: Dictionary }) {
             <button
               type="button"
               onClick={() => step(-1)}
-              aria-label="Previous testimonial placeholder"
+              aria-label="Previous testimonial"
               className="w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline flex items-center justify-center hover:bg-light-tertiary dark:hover:bg-dark-tertiary transition-colors btn-press"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function HomeTestimonialsSection({ dict }: { dict: Dictionary }) {
             <button
               type="button"
               onClick={() => step(1)}
-              aria-label="Next testimonial placeholder"
+              aria-label="Next testimonial"
               className="w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline flex items-center justify-center hover:bg-light-tertiary dark:hover:bg-dark-tertiary transition-colors btn-press"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />

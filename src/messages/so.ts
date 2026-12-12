@@ -127,7 +127,7 @@ export const soDictionary: Dictionary = {
     subtitle: "Dhakhtar Caafimaad | Lafaha & Dhaawacyada · Muqdisho, Soomaaliya",
     emailNotice: "Email: drabdijaliil@gmail.com",
     disclaimer: "Muuqaallada waxbarashadu ma beddelaan baaritaanka dhakhtarka.",
-    placeholdersNote: "Faallooyinka bukaannadu waxay sugayaan ogolaansho qoran.",
+    placeholdersNote: "Yaqshiid / Towfiiq, Muqdisho · Sabti – Khamiis, 8:00 AM – 4:30 PM",
   },
   aboutPage: {
     eyebrow: "Taariikhda Dhakhtarka",

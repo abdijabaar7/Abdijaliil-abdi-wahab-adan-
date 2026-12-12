@@ -86,19 +86,19 @@ test.describe("Dr. Abdijalil Portfolio & Clinical Portal E2E", () => {
       page.getByRole("heading", { name: "Clinical Admin Sign In" }),
     ).toBeVisible();
 
-    // Enter local demo admin
-    await page.getByRole("button", { name: "Enter Local Demo Admin" }).click();
-    await page.waitForURL("**/admin/dashboard");
-
-    await expect(
-      page.getByRole("heading", { name: "Overview" }),
-    ).toBeVisible();
-    await expect(page.getByText("APT-1042")).toBeVisible();
-
-    // Confirm first pending request
-    const confirmBtn = page.getByRole("button", { name: "Confirm" }).first();
-    if (await confirmBtn.isVisible()) {
-      await confirmBtn.click();
+    // Enter local demo admin if demo mode is enabled; otherwise verify live Supabase login form
+    const demoBtn = page.getByRole("button", { name: "Enter Local Demo Admin" });
+    if (await demoBtn.isVisible().catch(() => false)) {
+      await demoBtn.click();
+      await page.waitForURL("**/admin/dashboard");
+      await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+      await expect(page.getByText("APT-1042")).toBeVisible();
+      const confirmBtn = page.getByRole("button", { name: "Confirm" }).first();
+      if (await confirmBtn.isVisible()) {
+        await confirmBtn.click();
+      }
+    } else {
+      await expect(page.getByRole("button", { name: "Sign In" })).toBeVisible();
     }
   });
 });

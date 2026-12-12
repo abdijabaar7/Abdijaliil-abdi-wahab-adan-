@@ -127,7 +127,7 @@ export const enDictionary: Dictionary = {
     subtitle: "Medical Doctor | Orthopaedics & Trauma Care · Mogadishu, Somalia",
     emailNotice: "Email: drabdijaliil@gmail.com",
     disclaimer: "Educational visuals do not replace clinical diagnosis.",
-    placeholdersNote: "Patient testimonials remain sample placeholders pending written consent.",
+    placeholdersNote: "Yaqshid / Towfiiq, Mogadishu · Saturday – Thursday, 8:00 AM – 4:30 PM",
   },
   aboutPage: {
     eyebrow: "Doctor Profile",
@@ -176,7 +176,7 @@ export const enDictionary: Dictionary = {
     eyebrow: "Clinical Specialties",
     title: "Medical Expertise",
     subtitle: "Structured orthopaedic and trauma care across 8 core clinical areas.",
-    imageAlt: "Orthopaedic biomechanics visualization placeholder",
+    imageAlt: "Orthopaedic biomechanics visualization",
     cards: [
       {
         id: "orthopaedics",
