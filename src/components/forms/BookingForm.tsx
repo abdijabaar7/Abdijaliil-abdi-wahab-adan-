@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Clock } from "lucide-react";
-import { formatSlotDisplay } from "@/features/appointments/slots";
+import {
+  formatSlotDisplay,
+  getClinicToday,
+  getNextOpenClinicDate,
+} from "@/features/appointments/slots";
 import type { Dictionary } from "@/messages";
 
 interface SlotItem {
@@ -43,7 +47,8 @@ export function BookingForm({
   const [patientEmail, setPatientEmail] = useState("");
   const [serviceId, setServiceId] = useState(defaultService);
   const [durationMinutes, setDurationMinutes] = useState<30 | 45>(30);
-  const [appointmentDate, setAppointmentDate] = useState("2026-12-15");
+  const [minDate] = useState(() => getClinicToday());
+  const [appointmentDate, setAppointmentDate] = useState(() => getNextOpenClinicDate());
   const [slots, setSlots] = useState<SlotItem[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [startTime, setStartTime] = useState("");
@@ -342,6 +347,7 @@ export function BookingForm({
               <input
                 type="date"
                 required
+                min={minDate}
                 value={appointmentDate}
                 onChange={(e) => setAppointmentDate(e.target.value)}
                 className="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-body-md tabular-nums"

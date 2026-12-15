@@ -27,8 +27,11 @@ test.describe("Dr. Abdijalil Portfolio & Clinical Portal E2E", () => {
     page,
   }, testInfo) => {
     const suffix = String(Date.now()).slice(-2);
-    const day = testInfo.project.name === "mobile-chrome" ? "11" : "12";
-    const testDate = `2029-0${(Number(suffix) % 8) + 1}-${day}`;
+    const month = (Number(suffix) % 8) + 1;
+    // Pick a day the clinic is open (closed on Fridays), distinct per project
+    let dayNum = testInfo.project.name === "mobile-chrome" ? 11 : 13;
+    while (new Date(Date.UTC(2029, month - 1, dayNum)).getUTCDay() === 5) dayNum += 1;
+    const testDate = `2029-0${month}-${String(dayNum).padStart(2, "0")}`;
     await page.goto("/en/booking");
 
     await page.getByLabel(/Patient Full Name/i).fill("Amina Mohamed");

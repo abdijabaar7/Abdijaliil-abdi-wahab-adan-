@@ -42,7 +42,11 @@ export function AdminLoginForm({
       });
       if (!res.ok) {
         const payload = (await res.json().catch(() => null)) as { error?: string } | null;
-        if (res.status >= 500 || payload?.error === "Authentication service is not configured") {
+        if (
+          res.status >= 500 ||
+          res.status === 429 ||
+          payload?.error === "Authentication service is not configured"
+        ) {
           setError(payload?.error || a.invalidCredentials);
         } else {
           setError(a.invalidCredentials);

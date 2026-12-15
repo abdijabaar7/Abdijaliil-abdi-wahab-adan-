@@ -6,6 +6,7 @@ import {
 } from "@/lib/supabase/server";
 import { isLocalDemoMode, isSupabaseConfigured } from "@/lib/supabase/config";
 import { DEMO_ADMIN_COOKIE, signDemoToken } from "@/lib/auth/admin-session";
+import { checkRateLimit } from "@/lib/utils/rate-limit";
 
 const loginSchema = z.object({
   email: z.string().trim().email(),
@@ -14,6 +15,19 @@ const loginSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const clientIp =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const rate = checkRateLimit(`admin-login:${clientIp}`, 8, 5 * 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many sign-in attempts. Please wait and try again." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();

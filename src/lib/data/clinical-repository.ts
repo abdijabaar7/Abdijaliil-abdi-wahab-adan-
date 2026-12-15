@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   buildSlotRangeIso,
   DEFAULT_CLINIC_SLOTS,
+  getBookingWindowError,
   intervalsOverlap,
 } from "@/features/appointments/slots";
 import type {
@@ -289,11 +290,13 @@ export async function getAvailableSlotsForDate(
   if (isSupabaseConfigured()) {
     const sb = createServiceRoleSupabaseClient();
     if (sb) {
-      const { data } = await sb
+      const { data, error } = await sb
         .from("appointments")
         .select("starts_at, ends_at, status")
         .eq("appointment_date", appointmentDate)
         .in("status", ["pending", "confirmed"]);
+
+      if (error) throw new Error(error.message);
 
       const active = data ?? [];
       return DEFAULT_CLINIC_SLOTS.map((slot) => {
@@ -301,7 +304,8 @@ export async function getAvailableSlotsForDate(
         const conflict = active.some((row) =>
           intervalsOverlap(range.startsAtIso, range.endsAtIso, row.starts_at, row.ends_at),
         );
-        return { time: slot, available: !conflict };
+        const bookable = getBookingWindowError(appointmentDate, slot) === null;
+        return { time: slot, available: bookable && !conflict };
       });
     }
   }
@@ -318,7 +322,8 @@ export async function getAvailableSlotsForDate(
     const conflict = active.some((row) =>
       intervalsOverlap(range.startsAtIso, range.endsAtIso, row.startsAt, row.endsAt),
     );
-    return { time: slot, available: !conflict };
+    const bookable = getBookingWindowError(appointmentDate, slot) === null;
+    return { time: slot, available: bookable && !conflict };
   });
 }
 
@@ -757,7 +762,7 @@ export async function updateSiteSettingsAsAdmin(
   if (isSupabaseConfigured()) {
     const sb = createServiceRoleSupabaseClient();
     if (sb) {
-      await sb.from("site_settings").upsert({
+      const { error: settingsErr } = await sb.from("site_settings").upsert({
         id: 1,
         clinic_phone: settings.clinicPhone,
         clinic_whatsapp: settings.clinicWhatsapp,
@@ -768,6 +773,7 @@ export async function updateSiteSettingsAsAdmin(
         experience_years_label: settings.experienceYearsLabel,
         patient_rating_label: settings.patientRatingLabel,
       });
+      if (settingsErr) throw new Error(settingsErr.message);
       await sb.from("audit_logs").insert({
         actor_email: actorEmail,
         action: "settings_updated",

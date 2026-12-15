@@ -4,8 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -25,51 +24,52 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
-function readInitialTheme(): ThemeMode {
-  if (typeof window === "undefined") return "light";
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "dark" || stored === "light") return stored;
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
-  } catch {
-    // Ignore storage access errors in restricted environments
-  }
+// The <html> "dark" class (set before hydration by THEME_INIT_SCRIPT) is the
+// single source of truth. Reading it through useSyncExternalStore lets React
+// hydrate with the server value ("light") and then switch without a mismatch.
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): ThemeMode {
   return "light";
 }
 
+function applyThemeClass(mode: ThemeMode) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", mode === "dark");
+  root.style.colorScheme = mode;
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(readInitialTheme);
-
-  const applyThemeClass = useCallback((mode: ThemeMode) => {
-    const root = document.documentElement;
-    if (mode === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    root.style.colorScheme = mode;
-  }, []);
-
-  useEffect(() => {
-    applyThemeClass(theme);
-  }, [theme, applyThemeClass]);
-
-  const setTheme = useCallback(
-    (next: ThemeMode) => {
-      setThemeState(next);
-      applyThemeClass(next);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage write errors
-      }
-    },
-    [applyThemeClass],
+  const theme = useSyncExternalStore(
+    subscribe,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
   );
 
+  const setTheme = useCallback((next: ThemeMode) => {
+    applyThemeClass(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors
+    }
+    listeners.forEach((listener) => listener());
+  }, []);
+
   const toggleTheme = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  }, [theme, setTheme]);
+    setTheme(getThemeSnapshot() === "dark" ? "light" : "dark");
+  }, [setTheme]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>

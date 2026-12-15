@@ -21,6 +21,10 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: "Invalid settings payload" }, { status: 400 });
   }
 
-  const updated = await updateSiteSettingsAsAdmin(parsed.data, session.email);
-  return NextResponse.json({ settings: updated });
+  try {
+    const updated = await updateSiteSettingsAsAdmin(parsed.data, session.email);
+    return NextResponse.json({ settings: updated });
+  } catch {
+    return NextResponse.json({ error: "Settings update failed" }, { status: 500 });
+  }
 }

@@ -9,6 +9,12 @@ export const APPOINTMENT_STATUSES = [
   "completed",
 ] as const;
 export const MESSAGE_STATUSES = ["new", "reviewed", "archived"] as const;
+export const BOOKABLE_SERVICE_IDS = [
+  "ortho-eval",
+  "trauma-care",
+  "knee-joint",
+  "shoulder-hip",
+] as const;
 
 export const appointmentBookingSchema = z
   .object({
@@ -22,7 +28,7 @@ export const appointmentBookingSchema = z
       .email()
       .optional()
       .or(z.literal("")),
-    serviceId: z.string().trim().min(2).max(80),
+    serviceId: z.enum(BOOKABLE_SERVICE_IDS),
     durationMinutes: z.union([z.literal(30), z.literal(45)]),
     appointmentDate: z
       .string()

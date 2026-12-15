@@ -5,6 +5,7 @@ import {
   SlotConflictError,
 } from "@/lib/data/clinical-repository";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
+import { getBookingWindowError } from "@/features/appointments/slots";
 
 export async function POST(request: NextRequest) {
   const clientIp =
@@ -31,6 +32,17 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Validation failed", issues: parsed.error.flatten().fieldErrors },
+      { status: 400 },
+    );
+  }
+
+  const windowError = getBookingWindowError(
+    parsed.data.appointmentDate,
+    parsed.data.startTime,
+  );
+  if (windowError) {
+    return NextResponse.json(
+      { error: "Selected time is not bookable", code: windowError },
       { status: 400 },
     );
   }
